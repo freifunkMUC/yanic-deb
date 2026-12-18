@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: golang:bookworm
+      image: golang:trixie
 
     steps:
       - uses: actions/checkout@v6
