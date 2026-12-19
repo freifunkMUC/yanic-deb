@@ -14,7 +14,7 @@ sha256sums=('14583e0e7f2af0abc1fe04f29f6bc354fbf6c00a5e622420ab717e03777fdcf0')
 
 build() {
     cd "${pkgname}-${pkgver//+/-}/"
-    go build -trimpath -buildvcs=false -o "${pkgname}"
+    CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "${pkgname}"
 }
 
 package() {

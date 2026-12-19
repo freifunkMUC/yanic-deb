@@ -7,14 +7,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: golang:bookworm
+      image: golang:trixie
 
     steps:
       - uses: actions/checkout@v6
       - name: Prepare makedeb
         run: |
           apt update
-          apt install sudo
+          apt install -y sudo
           # Setup makedeb user
           useradd -m makedeb
           echo 'makedeb ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers
